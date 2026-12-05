@@ -67,6 +67,16 @@ Most tree problems reduce to a single question: **should I use DFS (go deep firs
 DFS: **what do I pass down, and what do I return up?** Once you can answer these two questions for any tree problem, the
 code follows naturally.
 
+**Where This Appears in Interviews:**
+
+| Company Type | How This Section Appears |
+| :--- | :--- |
+| FAANG / Big Tech | Diameter of Binary Tree, Validate BST, and Lowest Common Ancestor are top-20 most-asked |
+| Mid-size companies | Maximum Depth, Level Order Traversal, and Path Sum are common phone screen questions |
+| Startups | Tree problems are less frequent but appear when testing recursive thinking |
+| Online assessments | Tree traversal and BST problems are common timed questions |
+
+
 ### What We’ll Cover
 
 * Tree terminology and mental model
