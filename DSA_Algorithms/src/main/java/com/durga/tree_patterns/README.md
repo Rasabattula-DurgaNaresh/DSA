@@ -130,6 +130,62 @@ To reason about recursion without getting lost, treat every node as the **root o
   height `-1`).
 * **Subtree:** Any node along with all of its descendants.
 
+## SLIDE 2: Tree Terminology and Mental Model
+
+**Key Terms:**
+
+| Term                         | Definition                                                                |
+|:-----------------------------|:--------------------------------------------------------------------------|
+| **Root**                     | The topmost node, has no parent                                           |
+| **Leaf**                     | A node with no children (both `.left` and `.right` are `null`)            |
+| **Edge**                     | A connection between a parent and a child                                 |
+| **Depth**                    | Distance from the root to a node (root has depth `0`)                     |
+| **Height**                   | Distance from a node to its deepest leaf descendant (leaf has height `0`) |
+| **Subtree**                  | A node plus all of its descendants                                        |
+| **Binary tree**              | Each node has at most two children                                        |
+| **Binary search tree (BST)** | Left subtree values `<` node value `<` right subtree values               |
+| **Balanced tree**            | Height difference between left and right subtrees is at most `1`          |
+| **Complete tree**            | Every level is full except possibly the last, which fills left to right   |
+
+**The Standard Node Definition:**
+
+```java
+public class TreeNode {
+    int val;
+    TreeNode left;
+    TreeNode right;
+
+    TreeNode() {
+    }
+
+    TreeNode(int val) {
+        this.val = val;
+    }
+
+    TreeNode(int val, TreeNode left, TreeNode right) {
+        this.val = val;
+        this.left = left;
+        this.right = right;
+    }
+}
+```
+
+**Mental Model:**
+
+Think of every tree problem as a set of decisions made at each node. At each node, you can:
+
+1. Look at the value
+2. Recurse into the left subtree
+3. Recurse into the right subtree
+4. Combine results from left and right
+5. Return something upward
+
+The order in which you do these things determines whether it is **preorder**, **inorder**, or **postorder** traversal.
+
+**Interview Relevance:** Interviewers assume you know these terms. If you confuse depth and height, or cannot define a
+BST invariant, it signals a gap in fundamentals. Spend 5 minutes reviewing this terminology before any tree-focused
+interview.
+
 ### The Recursive Mental Model ("Leap of Faith")
 
 1. **Base Case:** What should happen when `node == null`? (Usually return `0`, `true`, or `null`).
