@@ -95,7 +95,7 @@ code follows naturally.
 | Startups           | Tree problems are less frequent but appear when testing recursive thinking              |
 | Online assessments | Tree traversal and BST problems are common timed questions                              |
 
-Core Idea for This Section:
+**Core Idea for This Section:**
 Most tree problems are DFS or BFS plus a decision about what information flows down (parameters) and what information
 returns upward (return values).
 
