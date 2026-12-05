@@ -16,9 +16,11 @@
 
 * **Section 5:** [SECTION 5: Returning Values Upward in Recursion](#section-5-returning-values-upward-in-recursion)
 
-* **Section 6:** [SECTION 6: Problem Walkthrough, Diameter of Binary Tree](#section-6-problem-walkthrough-diameter-of-binary-tree)
+* **Section
+  6:** [SECTION 6: Problem Walkthrough, Diameter of Binary Tree](#section-6-problem-walkthrough-diameter-of-binary-tree)
 
-* **Section 6B:** [SECTION 6B: Diameter, How Information Flows Up the Tree](#section-6b-diameter-how-information-flows-up-the-tree)
+* **Section
+  6B:** [SECTION 6B: Diameter, How Information Flows Up the Tree](#section-6b-diameter-how-information-flows-up-the-tree)
 
 * **Section 7:** [SECTION 7: Interview Practice, DFS Tree Patterns](#section-7-interview-practice-dfs-tree-patterns)
 
@@ -28,32 +30,38 @@
 
 * **Section 10:** [SECTION 10: BFS Template](#section-10-bfs-template)
 
-* **Section 11:** [SECTION 11: Problem Walkthrough, Binary Tree Level Order Traversal](#section-11-problem-walkthrough-binary-tree-level-order-traversal)
+* **Section
+  11:** [SECTION 11: Problem Walkthrough, Binary Tree Level Order Traversal](#section-11-problem-walkthrough-binary-tree-level-order-traversal)
 
 * **Section 12:** [SECTION 12: BST Invariants and Properties](#section-12-bst-invariants-and-properties)
 
-* **Section 13:** [SECTION 13: Problem Walkthrough, Validate Binary Search Tree](#section-13-problem-walkthrough-validate-binary-search-tree)
+* **Section
+  13:** [SECTION 13: Problem Walkthrough, Validate Binary Search Tree](#section-13-problem-walkthrough-validate-binary-search-tree)
 
 * **Section 13B:** [SECTION 13B: BST Validation, Range-Based Approach](#section-13b-bst-validation-range-based-approach)
 
-* **Section 14:** [SECTION 14: Interview Practice, BFS and BST Patterns](#section-14-interview-practice-bfs-and-bst-patterns)
+* **Section
+  14:** [SECTION 14: Interview Practice, BFS and BST Patterns](#section-14-interview-practice-bfs-and-bst-patterns)
 
 * **Section 15:** [SECTION 15: Tree Path Problems](#section-15-tree-path-problems)
 
 * **Section 16:** [SECTION 16: Problem Walkthrough, Path Sum](#section-16-problem-walkthrough-path-sum)
 
-* **Section 17:** [SECTION 17: Problem Walkthrough, Lowest Common Ancestor](#section-17-problem-walkthrough-lowest-common-ancestor)
+* **Section
+  17:** [SECTION 17: Problem Walkthrough, Lowest Common Ancestor](#section-17-problem-walkthrough-lowest-common-ancestor)
 
-* **Section 17B:** [SECTION 17B: Lowest Common Ancestor, Tracing Paths Through the Tree](#section-17b-lowest-common-ancestor-tracing-paths-through-the-tree)
+* **Section
+  17B:** [SECTION 17B: Lowest Common Ancestor, Tracing Paths Through the Tree](#section-17b-lowest-common-ancestor-tracing-paths-through-the-tree)
 
-* **Section 18:** [SECTION 18: DFS vs BFS Decision Framework for Trees](#section-18-dfs-vs-bfs-decision-framework-for-trees)
+* **Section
+  18:** [SECTION 18: DFS vs BFS Decision Framework for Trees](#section-18-dfs-vs-bfs-decision-framework-for-trees)
 
 * **Section 19:** [SECTION 19: Common Mistakes and Interview Tips](#section-19-common-mistakes-and-interview-tips)
 
 * **Section 20:** [SECTION 20: Section Cheat Sheet](#section-20-section-cheat-sheet)
 
-* **Section 21:** [SECTION 21: Section Summary and Pattern Recognition Signals](#section-21-section-summary-and-pattern-recognition-signals)
-
+* **Section
+  21:** [SECTION 21: Section Summary and Pattern Recognition Signals](#section-21-section-summary-and-pattern-recognition-signals)
 
 ---
 
@@ -104,7 +112,6 @@ returns upward (return values).
 <p align="right"><a href="#top">↑ Back to Top</a></p>
 
 ---
-
 
 ## SECTION 2: Tree Terminology and Mental Model
 
@@ -257,7 +264,6 @@ applying a template.
 ---
 <p align="right"><a href="#top">↑ Back to Top</a></p>
 
-
 ## SECTION 4: Problem Walkthrough, Maximum Depth of Binary Tree
 
 **Problem:** Given the `root` of a binary tree, return its maximum depth (number of nodes along the longest path from
@@ -285,6 +291,7 @@ class Solution {
     }
 }
 ```
+
 <p align="right"><a href="#top">↑ Back to Top</a></p>
 
 ## SECTION 4:  Problem Walkthrough, Maximum Depth of Binary Tree
@@ -348,18 +355,20 @@ nearly every DFS tree problem.
 
 **The Most Important Concept in Tree Problems:**
 
-In tree recursion, information flows in two directions. Parameters carry information downward from parent to child. Return values carry information upward from child to parent. Choosing what to return upward is the key design decision in most tree problems.
+In tree recursion, information flows in two directions. Parameters carry information downward from parent to child.
+Return values carry information upward from child to parent. Choosing what to return upward is the key design decision
+in most tree problems.
 
 **Examples of What Returns Upward:**
 
-| Problem | What Each Recursive Call Returns | How the Parent Uses It |
-| :--- | :--- | :--- |
-| **Maximum Depth** | Height of the subtree | `Math.max(left, right) + 1` |
-| **Diameter** | Height of the subtree | Diameter at this node = `leftHeight + rightHeight` |
-| **Is Balanced** | Height of the subtree (or `-1` if unbalanced) | Check if `Math.abs(left - right) > 1` |
-| **Path Sum** | `true`/`false` (does a path with target sum exist) | Return `left || right` |
-| **Lowest Common Ancestor** | The LCA node if found in this subtree, else `null` | Combine `left` and `right` results |
-| **Validate BST** | `true`/`false` (is this subtree a valid BST) | Return `false` if any subtree is invalid |
+| Problem                    | What Each Recursive Call Returns                   | How the Parent Uses It                             |
+|:---------------------------|:---------------------------------------------------|:---------------------------------------------------|
+| **Maximum Depth**          | Height of the subtree                              | `Math.max(left, right) + 1`                        |
+| **Diameter**               | Height of the subtree                              | Diameter at this node = `leftHeight + rightHeight` |
+| **Is Balanced**            | Height of the subtree (or `-1` if unbalanced)      | Check if `Math.abs(left - right) > 1`              |
+| **Path Sum**               | `true`/`false` (does a path with target sum exist) | Return `left                                       || right` |
+| **Lowest Common Ancestor** | The LCA node if found in this subtree, else `null` | Combine `left` and `right` results                 |
+| **Validate BST**           | `true`/`false` (is this subtree a valid BST)       | Return `false` if any subtree is invalid           |
 
 **The Pattern:**
 For each problem, ask two questions:
@@ -370,16 +379,65 @@ For each problem, ask two questions:
 If you can answer these two questions, the code writes itself.
 
 **Common Mistake:**
-Using a global variable to track state instead of returning values upward. Global variables work but make the code harder to reason about and easier to break. Returning values upward is cleaner, more functional, and what interviewers expect.
+Using a global variable to track state instead of returning values upward. Global variables work but make the code
+harder to reason about and easier to break. Returning values upward is cleaner, more functional, and what interviewers
+expect.
 
-**Interview Relevance:** This section describes the single most important skill in tree problems. Every tree problem from this point forward uses this “return upward” pattern. If you internalize it here, the remaining tree problems become variations of the same idea.
+**Interview Relevance:** This section describes the single most important skill in tree problems. Every tree problem
+from this point forward uses this “return upward” pattern. If you internalize it here, the remaining tree problems
+become variations of the same idea.
 
 <p align="right"><a href="#top">↑ Back to Top</a></p>
 
 ---
 
-
 ## SECTION 6: Problem Walkthrough, Diameter of Binary Tree
+
+**Problem: Diameter of Binary Tree (LeetCode 543)**
+
+The diameter is the length of the longest path between any two nodes. The path does not need to pass through the `root`.
+The length is measured in number of edges.
+
+**The Key Insight:**
+At every node, the longest path through that node is `leftHeight + rightHeight`. The diameter of the tree is the maximum
+of this value across all nodes. Each recursive call returns the height of its subtree (for the parent to use), but also
+updates a maximum diameter tracker.
+
+```java
+class Solution {
+    public int diameterOfBinaryTree(TreeNode root) {
+        int[] maxDiameter = new int[1];
+        height(root, maxDiameter);
+        return maxDiameter[0];
+    }
+
+    private int height(TreeNode node, int[] maxDiameter) {
+        if (node == null) {
+            return 0;
+        }
+        int leftH = height(node.left, maxDiameter);
+        int rightH = height(node.right, maxDiameter);
+
+        maxDiameter[0] = Math.max(maxDiameter[0], leftH + rightH);
+        return Math.max(leftH, rightH) + 1;
+    }
+}
+```
+
+**Complexity:**
+
+* **Time:** `O(n)`, each node visited once.
+* **Space:** `O(h)` for the recursion stack, where `h` is the height of the tree.
+
+**Why `maxDiameter` Is an Array (`int[]`), Not a Primitive `int`:**
+Java passes primitive types like `int` by value, so reassigning an `int` parameter inside `height()` would not update
+the variable in `diameterOfBinaryTree()`. Passing a 1-element array `int[] maxDiameter = new int[1]` (or declaring
+`private int maxDiameter = 0;` as a class field) lets recursive calls mutate the shared value cleanly across stack
+frames.
+
+**Interview Relevance:** Diameter of Binary Tree is a top-15 most-asked tree problem. It is the first problem most
+candidates encounter where the return value (height) is different from the answer (diameter). Understanding this
+distinction is critical.
 
 <p align="right"><a href="#top">↑ Back to Top</a></p>
 
@@ -387,12 +445,96 @@ Using a global variable to track state instead of returning values upward. Globa
 
 ## SECTION 6B: Diameter, How Information Flows Up the Tree
 
+**Trace:**
+
+```text
+        1
+       / \
+      2   3
+     / \
+    4   5
+
+height(1):
+  height(2):
+    height(4):
+      left = 0, right = 0
+      diameter at 4: 0 + 0 = 0, maxDiameter[0] = 0
+      return Math.max(0, 0) + 1 = 1
+    height(5):
+      left = 0, right = 0
+      diameter at 5: 0 + 0 = 0, maxDiameter[0] = 0
+      return 1
+    diameter at 2: 1 + 1 = 2, maxDiameter[0] = 2
+    return Math.max(1, 1) + 1 = 2
+  height(3):
+    left = 0, right = 0
+    diameter at 3: 0 + 0 = 0, maxDiameter[0] = 2
+    return 1
+  diameter at 1: 2 + 1 = 3, maxDiameter[0] = 3
+  return Math.max(2, 1) + 1 = 3
+
+Final diameter: 3 (path: 4 -> 2 -> 1 -> 3)
+```
+
+**Two Different Values at Each Node:**
+
+| At Node    | Height Returned Upward | Diameter Through This Node |
+|:-----------|:-----------------------|:---------------------------|
+| **Node 4** | `1`                    | `0`                        |
+| **Node 5** | `1`                    | `0`                        |
+| **Node 2** | `2`                    | `2` (path `4-2-5`)         |
+| **Node 3** | `1`                    | `0`                        |
+| **Node 1** | `3`                    | `3` (path `4-2-1-3`)       |
+
+The height returns upward for the parent to use. The diameter is computed at each node and compared against the maximum
+tracker. These are two separate computations happening in the same recursive call.
+
+**Note It Down:** In many tree problems, the value you return upward is not the final answer. The return value serves
+the parent. The answer is tracked separately (often in a class field or 1-element array). Recognizing when the return
+value differs from the answer is the single most important insight for tree recursion.
+
+**Interview Relevance:** Interviewers specifically test whether you can explain why the function returns height but the
+answer is diameter. Being able to articulate this dual-purpose recursion separates strong candidates from those who
+memorized the solution.
+
 <p align="right"><a href="#top">↑ Back to Top</a></p>
 
 ---
 
 ## SECTION 7: Interview Practice, DFS Tree Patterns
 
+**Test yourself. Identify what the recursive call should return before reading the answer.**
+
+**Problem 1:**
+Given a binary tree, determine if it is height-balanced (every node’s left and right subtree heights differ by at most
+1).
+
+What should each recursive call return?
+
+Answer: The height of the subtree, or -1 as a sentinel indicating the subtree is unbalanced. At each node, compute left
+and right heights. If either is -1 or the difference exceeds 1, return -1. Otherwise return `max(left, right) + 1`.
+Check if the root’s result is not -1.
+
+**Problem 2:**
+Given a binary tree, invert it (mirror image). Every left child becomes the right child and vice versa.
+
+What should each recursive call return?
+
+Answer: The root of the inverted subtree. At each node, recursively invert left and right, then swap:
+`node.left, node.right = node.right, node.left`. Return the node. This is preorder: swap first, then the recursive calls
+handle the subtrees.
+
+**Problem 3:**
+Given two binary trees, check if they are the same tree (identical structure and values).
+
+What should each recursive call return?
+
+Answer: True or False. Base cases: both null returns True, one null returns False. Recursive case: values must match,
+and both left subtrees and both right subtrees must be the same. Return
+`p.val == q.val and same(p.left, q.left) and same(p.right, q.right)`.
+
+**Interview Relevance:** These three problems all follow the “return upward” pattern from Slide 5. The skill is
+identifying what to return before writing code. Practice this mental step for every tree problem.
 <p align="right"><a href="#top">↑ Back to Top</a></p>
 
 ---
@@ -492,7 +634,6 @@ Using a global variable to track state instead of returning values upward. Globa
 <p align="right"><a href="#top">↑ Back to Top</a></p>
 
 ---
-
 
 ### Common Examples of What Flows Upward
 
