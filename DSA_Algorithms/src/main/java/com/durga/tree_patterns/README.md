@@ -343,6 +343,38 @@ nearly every DFS tree problem.
 
 ## SECTION 5: Returning Values Upward in Recursion
 
+**The Most Important Concept in Tree Problems:**
+
+In tree recursion, information flows in two directions. Parameters carry information downward from parent to child. Return values carry information upward from child to parent. Choosing what to return upward is the key design decision in most tree problems.
+
+**Examples of What Returns Upward:**
+
+| Problem | What Each Recursive Call Returns | How the Parent Uses It |
+| :--- | :--- | :--- |
+| **Maximum Depth** | Height of the subtree | `Math.max(left, right) + 1` |
+| **Diameter** | Height of the subtree | Diameter at this node = `leftHeight + rightHeight` |
+| **Is Balanced** | Height of the subtree (or `-1` if unbalanced) | Check if `Math.abs(left - right) > 1` |
+| **Path Sum** | `true`/`false` (does a path with target sum exist) | Return `left || right` |
+| **Lowest Common Ancestor** | The LCA node if found in this subtree, else `null` | Combine `left` and `right` results |
+| **Validate BST** | `true`/`false` (is this subtree a valid BST) | Return `false` if any subtree is invalid |
+
+**The Pattern:**
+For each problem, ask two questions:
+
+1. What does each recursive call need to return?
+2. How does the current node combine the results from `left` and `right`?
+
+If you can answer these two questions, the code writes itself.
+
+**Common Mistake:**
+Using a global variable to track state instead of returning values upward. Global variables work but make the code harder to reason about and easier to break. Returning values upward is cleaner, more functional, and what interviewers expect.
+
+**Interview Relevance:** This section describes the single most important skill in tree problems. Every tree problem from this point forward uses this “return upward” pattern. If you internalize it here, the remaining tree problems become variations of the same idea.
+
+<p align="right"><a href="#top">↑ Back to Top</a></p>
+
+---
+
 <p align="right"><a href="#top">↑ Back to Top</a></p>
 
 ---
