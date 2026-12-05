@@ -12,7 +12,7 @@
   3:** [SECTION 3: Recursive DFS — Preorder, Inorder, Postorder](#section-3-recursive-dfs--preorder-inorder-postorder)
 
 * **Section
-  4:** [SECTION 4: Problem Walkthrough, Maximum Depth of Binary Tree](#slide-4-problem-walkthrough-maximum-depth-of-binary-tree)
+  4:** [SECTION 4: Problem Walkthrough, Maximum Depth of Binary Tree](#section-4-problem-walkthrough-maximum-depth-of-binary-tree)
 
 * **Section 5:** [SECTION 5: Returning Values Upward in Recursion](#slide-5-returning-values-upward-in-recursion)
 
@@ -111,7 +111,7 @@ returns upward (return values).
 
 ---
 
-[↑ Back to Top](#top)
+<p align="right"><a href="#top">↑ Back to Top</a></p>
 
 ## SECTION 2: Tree Terminology and Mental Model
 
@@ -197,7 +197,7 @@ interview.
 
 ---
 
-[↑ Back to Top](#top)
+<p align="right"><a href="#top">↑ Back to Top</a></p>
 
 ## SECTION 3: Recursive DFS — Preorder, Inorder, Postorder
 
@@ -290,8 +290,9 @@ class Solution {
     }
 }
 ```
+<p align="right"><a href="#top">↑ Back to Top</a></p>
 
-## SECTION 4: Problem Walkthrough — Maximum Depth of Binary Tree
+## SECTION 4:  Problem Walkthrough, Maximum Depth of Binary Tree
 
 **Problem: Maximum Depth of Binary Tree (LeetCode 104)**
 
@@ -345,8 +346,6 @@ interview. It establishes the pattern of “recurse left, recurse right, combine
 nearly every DFS tree problem.
 
 <p align="right"><a href="#top">↑ Back to Top</a></p>
-
----
 
 ---
 
