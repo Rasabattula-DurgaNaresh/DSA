@@ -1,17 +1,3 @@
-<style>
-  code {
-    color: #d73a49 !important;
-    background-color: #f6f8fa !important;
-    padding: 2px 4px;
-    border-radius: 4px;
-  }
-  pre code {
-    color: inherit !important;
-    background-color: transparent !important;
-    padding: 0;
-  }
-</style>
-
 # Section 1: Tree Patterns
 
 ## Table of Contents
@@ -27,7 +13,8 @@
 ## SLIDE 1: Section Intro, Tree Patterns
 
 Trees are one of the most heavily tested data structures in coding interviews. A tree is a linked list that branches:
-instead of one <mark>`.next`</mark> pointer, each node has `.left` and `.right`. This branching structure means that
+instead of one <mark>`.next`</mark> pointer, each node has <mark>`.left`</mark> and <mark>`.right`</mark>. This
+branching structure means that
 iteration alone is not enough. You need recursion (or an explicit stack/queue) to traverse the tree, and you need to
 reason about what information flows down from parent to child and what information returns upward from child to parent.
 i need to add color for `.left` and `.right`. but it should not interept the data for reading
