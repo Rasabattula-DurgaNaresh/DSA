@@ -134,7 +134,6 @@ To reason about recursion without getting lost, treat every node as the **root o
   height `-1`).
 * **Subtree:** Any node along with all of its descendants.
 
-
 **Key Terms:**
 
 | Term                         | Definition                                                                |
@@ -205,18 +204,16 @@ interview.
 **Three Ways to Visit Nodes:**
 The difference between preorder, inorder, and postorder is when you process the current node relative to its children.
 
-
-| Traversal | Order | When to Use |
-| :--- | :--- | :--- |
-| **Preorder** | `Node, Left, Right` | When you need to process the node before its children (copying a tree, serialization) |
-| **Inorder** | `Left, Node, Right` | When you need sorted order from a BST |
+| Traversal     | Order               | When to Use                                                                              |
+|:--------------|:--------------------|:-----------------------------------------------------------------------------------------|
+| **Preorder**  | `Node, Left, Right` | When you need to process the node before its children (copying a tree, serialization)    |
+| **Inorder**   | `Left, Node, Right` | When you need sorted order from a BST                                                    |
 | **Postorder** | `Left, Right, Node` | When you need children’s results before processing the node (computing height, diameter) |
 
-
-| Traversal | Order | When to Use |
-| :--- | :--- | :--- |
-| **Preorder** | `Node, Left, Right` | When you need to process the node before its children (copying a tree, serialization) |
-| **Inorder** | `Left, Node, Right` | When you need sorted order from a BST |
+| Traversal     | Order               | When to Use                                                                              |
+|:--------------|:--------------------|:-----------------------------------------------------------------------------------------|
+| **Preorder**  | `Node, Left, Right` | When you need to process the node before its children (copying a tree, serialization)    |
+| **Inorder**   | `Left, Node, Right` | When you need sorted order from a BST                                                    |
 | **Postorder** | `Left, Right, Node` | When you need children’s results before processing the node (computing height, diameter) |
 
 **Templates:**
@@ -251,21 +248,22 @@ public void postorder(TreeNode node) {
 ```
 
 **Inorder on a BST Gives Sorted Order:**
-If you perform an inorder traversal on a valid BST, the values come out in ascending order. This property is the basis for validating a BST and for finding the `kth` smallest element.
+If you perform an inorder traversal on a valid BST, the values come out in ascending order. This property is the basis
+for validating a BST and for finding the `kth` smallest element.
 
-**Interview Tip:** When an interviewer asks “traverse this tree,” ask which order they want. If they say “doesn’t matter,” use preorder (it is the most intuitive). If the tree is a BST and order matters, use inorder.
+**Interview Tip:** When an interviewer asks “traverse this tree,” ask which order they want. If they say “doesn’t
+matter,” use preorder (it is the most intuitive). If the tree is a BST and order matters, use inorder.
 
-**Interview Relevance:** The traversal order you choose signals whether you understand the problem structure. Using postorder for a height problem and inorder for a BST problem shows you are thinking about information flow, not just applying a template.
-
-
+**Interview Relevance:** The traversal order you choose signals whether you understand the problem structure. Using
+postorder for a height problem and inorder for a BST problem shows you are thinking about information flow, not just
+applying a template.
 
 * **Time Complexity:** $O(N)$ — Every node is visited once.
 * **Space Complexity:** $O(H)$ — Call stack height ($O(\log N)$ for balanced trees, $O(N)$ for skewed trees).
 
-
 ---
 
-## SLIDE 4: Problem Walkthrough — Maximum Depth of Binary Tree
+## SECTION 4: Problem Walkthrough — Maximum Depth of Binary Tree
 
 **Problem:** Given the `root` of a binary tree, return its maximum depth (number of nodes along the longest path from
 the root down to the farthest leaf).
@@ -292,6 +290,63 @@ class Solution {
     }
 }
 ```
+
+## SECTION 4: Problem Walkthrough — Maximum Depth of Binary Tree
+
+**Problem: Maximum Depth of Binary Tree (LeetCode 104)**
+
+Given the `root` of a binary tree, return its maximum depth. The maximum depth is the number of nodes along the longest
+path from root to leaf.
+
+```java
+public int maxDepth(TreeNode root) {
+    if (root == null) {
+        return 0;
+    }
+    int leftDepth = maxDepth(root.left);
+    int rightDepth = maxDepth(root.right);
+    return Math.max(leftDepth, rightDepth) + 1;
+}
+```
+
+**Trace on a sample tree:**
+
+```text
+        3
+       / \
+      9   20
+         / \
+        15   7
+
+maxDepth(3):
+  maxDepth(9):
+    maxDepth(null) = 0
+    maxDepth(null) = 0
+    return Math.max(0, 0) + 1 = 1
+  maxDepth(20):
+    maxDepth(15) = 1
+    maxDepth(7) = 1
+    return Math.max(1, 1) + 1 = 2
+  return Math.max(1, 2) + 1 = 3
+```
+
+**Result:** `3`
+
+**Why This Is Postorder:**
+You need the depths of both children before you can compute the depth of the current node. This means children are
+processed first, then the current node. That is postorder.
+
+**Base Case:**
+When `root` is `null`, the depth is `0`. This is the standard base case for almost every tree recursion. A `null` node
+contributes nothing.
+
+**Interview Relevance:** Maximum Depth is the simplest tree recursion problem and is often the first tree question in an
+interview. It establishes the pattern of “recurse left, recurse right, combine results, return upward” that applies to
+nearly every DFS tree problem.
+
+<p align="right"><a href="#top">↑ Back to Top</a></p>
+
+---
 
 ---
 
