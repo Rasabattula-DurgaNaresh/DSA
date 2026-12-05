@@ -1,13 +1,15 @@
+<a id="top"></a>
+
 # Section 1: Tree Patterns
 
 ## Table of Contents
 
 * **Section 1:** [SECTION 1: Section Intro, Tree Patterns](#section-1-section-intro-tree-patterns)
 
-* **Section 2:** [SECTION 2: Tree Terminology and Mental Model](#slide-2-tree-terminology-and-mental-model)
+* **Section 2:** [SECTION 2: Tree Terminology and Mental Model](#section-2-tree-terminology-and-mental-model)
 
 * **Section
-  3:** [SECTION 3: Recursive DFS, Preorder, Inorder, Postorder](#slide-3-recursive-dfs-preorder-inorder-postorder)
+  3:** [SECTION 3: Recursive DFS — Preorder, Inorder, Postorder](#section-3-recursive-dfs--preorder-inorder-postorder)
 
 * **Section
   4:** [SECTION 4: Problem Walkthrough, Maximum Depth of Binary Tree](#slide-4-problem-walkthrough-maximum-depth-of-binary-tree)
@@ -109,7 +111,9 @@ returns upward (return values).
 
 ---
 
-## SLIDE 2: Tree Terminology and Mental Model
+[↑ Back to Top](#top)
+
+## SECTION 2: Tree Terminology and Mental Model
 
 To reason about recursion without getting lost, treat every node as the **root of its own smaller subtree**.
 
@@ -194,30 +198,70 @@ interview.
 
 ---
 
-## SLIDE 3: Recursive DFS — Preorder, Inorder, Postorder
+[↑ Back to Top](#top)
 
-Every recursive DFS visits each node three times: **before** children, **between** children, and **after** children.
+## SECTION 3: Recursive DFS — Preorder, Inorder, Postorder
+
+**Three Ways to Visit Nodes:**
+The difference between preorder, inorder, and postorder is when you process the current node relative to its children.
+
+
+| Traversal | Order | When to Use |
+| :--- | :--- | :--- |
+| **Preorder** | `Node, Left, Right` | When you need to process the node before its children (copying a tree, serialization) |
+| **Inorder** | `Left, Node, Right` | When you need sorted order from a BST |
+| **Postorder** | `Left, Right, Node` | When you need children’s results before processing the node (computing height, diameter) |
+
+
+| Traversal | Order | When to Use |
+| :--- | :--- | :--- |
+| **Preorder** | `Node, Left, Right` | When you need to process the node before its children (copying a tree, serialization) |
+| **Inorder** | `Left, Node, Right` | When you need sorted order from a BST |
+| **Postorder** | `Left, Right, Node` | When you need children’s results before processing the node (computing height, diameter) |
+
+**Templates:**
 
 ```java
-void dfs(TreeNode node) {
-    if (node == null) return;
+public void preorder(TreeNode node) {
+    if (node == null) {
+        return;
+    }
+    process(node.val);
+    preorder(node.left);
+    preorder(node.right);
+}
 
-    // 1. PREORDER: Process node BEFORE visiting children (Top-Down)
-    dfs(node.left);
-    // 2. INORDER: Process node BETWEEN left and right (Sorted order in BST)
-    dfs(node.right);
-    // 3. POSTORDER: Process node AFTER visiting children (Bottom-Up)
+public void inorder(TreeNode node) {
+    if (node == null) {
+        return;
+    }
+    inorder(node.left);
+    process(node.val);
+    inorder(node.right);
+}
+
+public void postorder(TreeNode node) {
+    if (node == null) {
+        return;
+    }
+    postorder(node.left);
+    postorder(node.right);
+    process(node.val);
 }
 ```
 
-| Traversal     | Order                   | Primary Use Case                                                                 |
-|:--------------|:------------------------|:---------------------------------------------------------------------------------|
-| **Preorder**  | `Root -> Left -> Right` | Copying/serializing a tree, passing state **down** from parent to child.         |
-| **Inorder**   | `Left -> Root -> Right` | Retrieving values in **sorted order** from a Binary Search Tree (BST).           |
-| **Postorder** | `Left -> Right -> Root` | Deleting a tree, calculating height/depth, bubbling values **up** from children. |
+**Inorder on a BST Gives Sorted Order:**
+If you perform an inorder traversal on a valid BST, the values come out in ascending order. This property is the basis for validating a BST and for finding the `kth` smallest element.
+
+**Interview Tip:** When an interviewer asks “traverse this tree,” ask which order they want. If they say “doesn’t matter,” use preorder (it is the most intuitive). If the tree is a BST and order matters, use inorder.
+
+**Interview Relevance:** The traversal order you choose signals whether you understand the problem structure. Using postorder for a height problem and inorder for a BST problem shows you are thinking about information flow, not just applying a template.
+
+
 
 * **Time Complexity:** $O(N)$ — Every node is visited once.
 * **Space Complexity:** $O(H)$ — Call stack height ($O(\log N)$ for balanced trees, $O(N)$ for skewed trees).
+
 
 ---
 
