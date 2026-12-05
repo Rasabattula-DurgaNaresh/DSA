@@ -541,12 +541,96 @@ identifying what to return before writing code. Practice this mental step for ev
 
 ## SECTION 8: Iterative DFS with Explicit Stack
 
+**Why Iterative DFS Exists:**
+Recursive DFS uses the call stack implicitly. For very deep trees (depth exceeding the recursion limit), this causes a
+stack overflow. Iterative DFS uses an explicit stack data structure, which has no depth limit.
+
+**Iterative Preorder Template:**
+
+```python
+def preorder_iterative(root):
+    if not root:
+        return []
+    result = []
+    stack = [root]
+    while stack:
+        node = stack.pop()
+        result.append(node.val)
+        if node.right:
+            stack.append(node.right)
+        if node.left:
+            stack.append(node.left)
+    return result
+```
+
+**Why Right Is Pushed Before Left:**
+The stack is LIFO. If you push right first, left is on top and gets processed first. This gives the correct preorder
+sequence: node, left subtree, right subtree.
+
+**Iterative Inorder Template:**
+
+```python
+def inorder_iterative(root):
+    result = []
+    stack = []
+    current = root
+    while current or stack:
+        while current:
+            stack.append(current)
+            current = current.left
+        current = stack.pop()
+        result.append(current.val)
+        current = current.right
+    return result
+```
+
+Inorder is trickier because you need to go as far left as possible before processing. The inner while loop pushes all
+left children onto the stack.
+
+**When to Use Iterative vs Recursive:**
+
+| Situation                                               | Use                                      |
+|---------------------------------------------------------|------------------------------------------|
+| Default for interviews                                  | Recursive (simpler to write and explain) |
+| Tree might be very deep (100,000+ nodes)                | Iterative (avoids stack overflow)        |
+| Interviewer asks for iterative explicitly               | Iterative                                |
+| Need to process nodes in a specific non-recursive order | Iterative (more control over traversal)  |
+
+**Interview Relevance:** Most interviewers accept recursive solutions. However, being able to write iterative DFS when
+asked shows deeper understanding of how recursion works under the hood, connecting directly to the stack concepts from
+the previous course.
 <p align="right"><a href="#top">↑ Back to Top</a></p>
 
 ---
 
 ## SECTION 9: BFS and Level Order Traversal
 
+**Recognition Signal:**
+The problem asks about levels, layers, depth, or requires processing all nodes at the same depth before moving deeper.
+Words like “level by level,” “shortest path in an unweighted tree,” or “layer” signal BFS.
+
+**How BFS Works on Trees:**
+Use a queue. Start with the root. For each node, process it and add its children to the queue. Process all nodes at the
+current level before moving to the next level.
+
+**Why BFS Processes Level by Level:**
+The queue ensures FIFO (first in, first out) order. All nodes at depth d are added to the queue before any node at depth
+d+1. So when you process the queue, you naturally process one level at a time.
+
+**When to Use BFS vs DFS:**
+
+| Use BFS When                            | Use DFS When                            |
+|-----------------------------------------|-----------------------------------------|
+| Need to process level by level          | Need to explore full paths to leaves    |
+| Need shortest path (unweighted)         | Need to return information upward       |
+| Need to find something at minimum depth | Need to check properties of subtrees    |
+| Zigzag or level-specific operations     | Height, diameter, path sum calculations |
+
+**Interview Tip:** If the problem mentions “level,” “depth,” “layer,” or “shortest,” default to BFS. If it mentions
+“path,” “height,” “subtree,” or “validate,” default to DFS. This heuristic is correct about 90% of the time.
+
+**Interview Relevance:** BFS on trees is simpler than BFS on graphs (no visited set needed, since trees have no cycles).
+Mastering tree BFS first makes graph BFS in the next section easier to learn.
 <p align="right"><a href="#top">↑ Back to Top</a></p>
 
 ---
