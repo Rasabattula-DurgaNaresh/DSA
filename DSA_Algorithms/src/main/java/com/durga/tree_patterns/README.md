@@ -101,11 +101,7 @@ returns upward (return values).
 * **Binary Search Trees (BST):** Validate BST, kth smallest element, insert/delete node
 * **Serialization & Construction:** Build tree from preorder & inorder, serialize/deserialize
 
----
-
-<div align="right">
-  <a href="#top">↑ Back to Top</a>
-</div>
+<p align="right"><a href="#top">↑ Back to Top</a></p>
 
 ---
 
@@ -192,9 +188,9 @@ interview.
    the left and right subtrees.
 3. **Combine at Current Node:** Use the left and right answers to compute the answer for the current `node`.
 
----
-
 <p align="right"><a href="#top">↑ Back to Top</a></p>
+
+---
 
 ## SECTION 3: Recursive DFS — Preorder, Inorder, Postorder
 
@@ -259,6 +255,8 @@ applying a template.
 * **Space Complexity:** $O(H)$ — Call stack height ($O(\log N)$ for balanced trees, $O(N)$ for skewed trees).
 
 ---
+<p align="right"><a href="#top">↑ Back to Top</a></p>
+
 
 ## SECTION 4: Problem Walkthrough, Maximum Depth of Binary Tree
 
@@ -380,9 +378,6 @@ Using a global variable to track state instead of returning values upward. Globa
 
 ---
 
-<p align="right"><a href="#top">↑ Back to Top</a></p>
-
----
 
 ## SECTION 6: Problem Walkthrough, Diameter of Binary Tree
 
