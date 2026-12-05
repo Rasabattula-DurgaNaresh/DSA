@@ -1,3 +1,12 @@
+<style>
+  code {
+    color: #d73a49 !important;
+    background-color: #f6f8fa !important;
+    padding: 2px 4px;
+    border-radius: 4px;
+  }
+</style>
+
 # Section 1: Tree Patterns
 
 [SLIDE 1: Section Intro, Tree Patterns](#slide-1-section-intro-tree-patterns)
@@ -17,7 +26,7 @@
 **Section 1: Tree Patterns**
 
 Trees are one of the most heavily tested data structures in coding interviews. A tree is a linked list that branches:
-instead of one <code style="color: #d73a49; background-color: #f6f8fa; padding: 2px 4px; border-radius: 4px;">.next</code> pointer, each node has `.left` and `.right`. This branching structure means that iteration alone
+instead of one `.next` pointer, each node has `.left` and `.right`. This branching structure means that iteration alone
 is not enough. You need recursion (or an explicit stack/queue) to traverse the tree, and you need to reason about what
 information flows down from parent to child and what information returns upward from child to parent.
 
