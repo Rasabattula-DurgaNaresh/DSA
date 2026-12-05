@@ -14,54 +14,46 @@
 * **Section
   4:** [SECTION 4: Problem Walkthrough, Maximum Depth of Binary Tree](#section-4-problem-walkthrough-maximum-depth-of-binary-tree)
 
-* **Section 5:** [SECTION 5: Returning Values Upward in Recursion](#slide-5-returning-values-upward-in-recursion)
+* **Section 5:** [SECTION 5: Returning Values Upward in Recursion](#section-5-returning-values-upward-in-recursion)
 
-* **Section
-  6:** [SECTION 6: Problem Walkthrough, Diameter of Binary Tree](#slide-6-problem-walkthrough-diameter-of-binary-tree)
+* **Section 6:** [SECTION 6: Problem Walkthrough, Diameter of Binary Tree](#section-6-problem-walkthrough-diameter-of-binary-tree)
 
-* **Section
-  6B:** [SECTION 6B: Diameter, How Information Flows Up the Tree](#slide-6b-diameter-how-information-flows-up-the-tree)
+* **Section 6B:** [SECTION 6B: Diameter, How Information Flows Up the Tree](#section-6b-diameter-how-information-flows-up-the-tree)
 
-* **Section 7:** [SECTION 7: Interview Practice, DFS Tree Patterns](#slide-7-interview-practice-dfs-tree-patterns)
+* **Section 7:** [SECTION 7: Interview Practice, DFS Tree Patterns](#section-7-interview-practice-dfs-tree-patterns)
 
-* **Section 8:** [SECTION 8: Iterative DFS with Explicit Stack](#slide-8-iterative-dfs-with-explicit-stack)
+* **Section 8:** [SECTION 8: Iterative DFS with Explicit Stack](#section-8-iterative-dfs-with-explicit-stack)
 
-* **Section 9:** [SECTION 9: BFS and Level Order Traversal](#slide-9-bfs-and-level-order-traversal)
+* **Section 9:** [SECTION 9: BFS and Level Order Traversal](#section-9-bfs-and-level-order-traversal)
 
-* **Section 10:** [SECTION 10: BFS Template](#slide-10-bfs-template)
+* **Section 10:** [SECTION 10: BFS Template](#section-10-bfs-template)
 
-* **Section
-  11:** [SECTION 11: Problem Walkthrough, Binary Tree Level Order Traversal](#slide-11-problem-walkthrough-binary-tree-level-order-traversal)
+* **Section 11:** [SECTION 11: Problem Walkthrough, Binary Tree Level Order Traversal](#section-11-problem-walkthrough-binary-tree-level-order-traversal)
 
-* **Section 12:** [SECTION 12: BST Invariants and Properties](#slide-12-bst-invariants-and-properties)
+* **Section 12:** [SECTION 12: BST Invariants and Properties](#section-12-bst-invariants-and-properties)
 
-* **Section
-  13:** [SECTION 13: Problem Walkthrough, Validate Binary Search Tree](#slide-13-problem-walkthrough-validate-binary-search-tree)
+* **Section 13:** [SECTION 13: Problem Walkthrough, Validate Binary Search Tree](#section-13-problem-walkthrough-validate-binary-search-tree)
 
-* **Section 13B:** [SECTION 13B: BST Validation, Range-Based Approach](#slide-13b-bst-validation-range-based-approach)
+* **Section 13B:** [SECTION 13B: BST Validation, Range-Based Approach](#section-13b-bst-validation-range-based-approach)
 
-* **Section
-  14:** [SECTION 14: Interview Practice, BFS and BST Patterns](#slide-14-interview-practice-bfs-and-bst-patterns)
+* **Section 14:** [SECTION 14: Interview Practice, BFS and BST Patterns](#section-14-interview-practice-bfs-and-bst-patterns)
 
-* **Section 15:** [SECTION 15: Tree Path Problems](#slide-15-tree-path-problems)
+* **Section 15:** [SECTION 15: Tree Path Problems](#section-15-tree-path-problems)
 
-* **Section 16:** [SECTION 16: Problem Walkthrough, Path Sum](#slide-16-problem-walkthrough-path-sum)
+* **Section 16:** [SECTION 16: Problem Walkthrough, Path Sum](#section-16-problem-walkthrough-path-sum)
 
-* **Section
-  17:** [SECTION 17: Problem Walkthrough, Lowest Common Ancestor](#slide-17-problem-walkthrough-lowest-common-ancestor)
+* **Section 17:** [SECTION 17: Problem Walkthrough, Lowest Common Ancestor](#section-17-problem-walkthrough-lowest-common-ancestor)
 
-* **Section
-  17B:** [SECTION 17B: Lowest Common Ancestor, Tracing Paths Through the Tree](#slide-17b-lowest-common-ancestor-tracing-paths-through-the-tree)
+* **Section 17B:** [SECTION 17B: Lowest Common Ancestor, Tracing Paths Through the Tree](#section-17b-lowest-common-ancestor-tracing-paths-through-the-tree)
 
-* **Section
-  18:** [SECTION 18: DFS vs BFS Decision Framework for Trees](#slide-18-dfs-vs-bfs-decision-framework-for-trees)
+* **Section 18:** [SECTION 18: DFS vs BFS Decision Framework for Trees](#section-18-dfs-vs-bfs-decision-framework-for-trees)
 
-* **Section 19:** [SECTION 19: Common Mistakes and Interview Tips](#slide-19-common-mistakes-and-interview-tips)
+* **Section 19:** [SECTION 19: Common Mistakes and Interview Tips](#section-19-common-mistakes-and-interview-tips)
 
-* **Section 20:** [SECTION 20: Section Cheat Sheet](#slide-20-section-cheat-sheet)
+* **Section 20:** [SECTION 20: Section Cheat Sheet](#section-20-section-cheat-sheet)
 
-* **Section
-  12:** [SECTION 21: Section Summary and Pattern Recognition Signals](#slide-21-section-summary-and-pattern-recognition-signals)
+* **Section 21:** [SECTION 21: Section Summary and Pattern Recognition Signals](#section-21-section-summary-and-pattern-recognition-signals)
+
 
 ---
 
@@ -263,7 +255,7 @@ applying a template.
 
 ---
 
-## SECTION 4: Problem Walkthrough — Maximum Depth of Binary Tree
+## SECTION 4: Problem Walkthrough, Maximum Depth of Binary Tree
 
 **Problem:** Given the `root` of a binary tree, return its maximum depth (number of nodes along the longest path from
 the root down to the farthest leaf).
@@ -349,26 +341,126 @@ nearly every DFS tree problem.
 
 ---
 
-## SLIDE 5: Returning Values Upward in Recursion
+## SECTION 5: Returning Values Upward in Recursion
 
-Bottom-up recursion (Postorder) is the most common pattern in tree interviews. Instead of maintaining a global variable,
-each recursive call **returns a computed value upward** to its parent.
+<p align="right"><a href="#top">↑ Back to Top</a></p>
 
-### Pattern Template
+---
 
-```java
-ReturnType dfs(TreeNode node) {
-    // 1. Base case for null node
-    if (node == null) return baseValue;
+## SECTION 6: Problem Walkthrough, Diameter of Binary Tree
 
-    // 2. Ask left and right children for their results
-    ReturnType left = dfs(node.left);
-    ReturnType right = dfs(node.right);
+<p align="right"><a href="#top">↑ Back to Top</a></p>
 
-    // 3. Combine child results + current node and return upward
-    return combine(left, right, node.val);
-}
-```
+---
+
+## SECTION 6B: Diameter, How Information Flows Up the Tree
+
+<p align="right"><a href="#top">↑ Back to Top</a></p>
+
+---
+
+## SECTION 7: Interview Practice, DFS Tree Patterns
+
+<p align="right"><a href="#top">↑ Back to Top</a></p>
+
+---
+
+## SECTION 8: Iterative DFS with Explicit Stack
+
+<p align="right"><a href="#top">↑ Back to Top</a></p>
+
+---
+
+## SECTION 9: BFS and Level Order Traversal
+
+<p align="right"><a href="#top">↑ Back to Top</a></p>
+
+---
+
+## SECTION 10: BFS Template
+
+<p align="right"><a href="#top">↑ Back to Top</a></p>
+
+---
+
+## SECTION 11: Problem Walkthrough, Binary Tree Level Order Traversal
+
+<p align="right"><a href="#top">↑ Back to Top</a></p>
+
+---
+
+## SECTION 12: BST Invariants and Properties
+
+<p align="right"><a href="#top">↑ Back to Top</a></p>
+
+---
+
+## SECTION 13: Problem Walkthrough, Validate Binary Search Tree
+
+<p align="right"><a href="#top">↑ Back to Top</a></p>
+
+---
+
+## SECTION 13B: BST Validation, Range-Based Approach
+
+<p align="right"><a href="#top">↑ Back to Top</a></p>
+
+---
+
+## SECTION 14: Interview Practice, BFS and BST Patterns
+
+<p align="right"><a href="#top">↑ Back to Top</a></p>
+
+---
+
+## SECTION 15: Tree Path Problems
+
+<p align="right"><a href="#top">↑ Back to Top</a></p>
+
+---
+
+## SECTION 16: Problem Walkthrough, Path Sum
+
+<p align="right"><a href="#top">↑ Back to Top</a></p>
+
+---
+
+## SECTION 17: Problem Walkthrough, Lowest Common Ancestor
+
+<p align="right"><a href="#top">↑ Back to Top</a></p>
+
+---
+
+## SECTION 17B: Lowest Common Ancestor, Tracing Paths Through the Tree
+
+<p align="right"><a href="#top">↑ Back to Top</a></p>
+
+---
+
+## SECTION 18: DFS vs BFS Decision Framework for Trees
+
+<p align="right"><a href="#top">↑ Back to Top</a></p>
+
+---
+
+## SECTION 19: Common Mistakes and Interview Tips
+
+<p align="right"><a href="#top">↑ Back to Top</a></p>
+
+---
+
+## SECTION 20: Section Cheat Sheet
+
+<p align="right"><a href="#top">↑ Back to Top</a></p>
+
+---
+
+## SECTION 21: Section Summary and Pattern Recognition Signals
+
+<p align="right"><a href="#top">↑ Back to Top</a></p>
+
+---
+
 
 ### Common Examples of What Flows Upward
 
