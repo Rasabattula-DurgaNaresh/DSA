@@ -95,15 +95,9 @@ code follows naturally.
 | Startups           | Tree problems are less frequent but appear when testing recursive thinking              |
 | Online assessments | Tree traversal and BST problems are common timed questions                              |
 
-### What We’ll Cover
-
-* Tree terminology and mental model
-* Recursive DFS: preorder, inorder, postorder
-* Returning values upward in recursion
-* Iterative DFS with explicit stack
-* BFS and level order traversal
-* BST invariants and validation
-* Tree path problems and lowest common ancestor
+Core Idea for This Section:
+Most tree problems are DFS or BFS plus a decision about what information flows down (parameters) and what information
+returns upward (return values).
 
 ### Where This Appears in Interviews
 
