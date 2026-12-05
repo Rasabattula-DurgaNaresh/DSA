@@ -2,15 +2,59 @@
 
 ## Table of Contents
 
-* **SLIDE 1:** Section Intro, Tree Patterns
-* **SLIDE 2:** Tree Terminology and Mental Model
-* **SLIDE 3:** Recursive DFS — Preorder, Inorder, Postorder
-* **SLIDE 4:** Problem Walkthrough — Maximum Depth of Binary Tree
-* **SLIDE 5:** Returning Values Upward in Recursion
+
+* **Section 1:** [SECTION 1: Section Intro, Tree Patterns](#section-1-section-intro-tree-patterns)
+
+* **Section 1:** [SLIDE 2: Tree Terminology and Mental Model](#slide-2-tree-terminology-and-mental-model)
+
+* **Section 1:** [SLIDE 3: Recursive DFS, Preorder, Inorder, Postorder](#slide-3-recursive-dfs-preorder-inorder-postorder)
+
+* **Section 1:** [SLIDE 4: Problem Walkthrough, Maximum Depth of Binary Tree](#slide-4-problem-walkthrough-maximum-depth-of-binary-tree)
+
+* **Section 1:** [SLIDE 5: Returning Values Upward in Recursion](#slide-5-returning-values-upward-in-recursion)
+
+* **Section 1:** [SLIDE 6: Problem Walkthrough, Diameter of Binary Tree](#slide-6-problem-walkthrough-diameter-of-binary-tree)
+
+* **Section 1:** [SLIDE 6B: Diameter, How Information Flows Up the Tree](#slide-6b-diameter-how-information-flows-up-the-tree)
+
+* **Section 1:** [SLIDE 7: Interview Practice, DFS Tree Patterns](#slide-7-interview-practice-dfs-tree-patterns)
+
+* **Section 1:** [SLIDE 8: Iterative DFS with Explicit Stack](#slide-8-iterative-dfs-with-explicit-stack)
+
+* **Section 1:** [SLIDE 9: BFS and Level Order Traversal](#slide-9-bfs-and-level-order-traversal)
+
+* **Section 1:** [SLIDE 10: BFS Template](#slide-10-bfs-template)
+
+* **Section 1:** [SLIDE 11: Problem Walkthrough, Binary Tree Level Order Traversal](#slide-11-problem-walkthrough-binary-tree-level-order-traversal)
+
+* **Section 1:** [SLIDE 12: BST Invariants and Properties](#slide-12-bst-invariants-and-properties)
+
+* **Section 1:** [SLIDE 13: Problem Walkthrough, Validate Binary Search Tree](#slide-13-problem-walkthrough-validate-binary-search-tree)
+
+* **Section 1:** [SLIDE 13B: BST Validation, Range-Based Approach](#slide-13b-bst-validation-range-based-approach)
+
+* **Section 1:** [SLIDE 14: Interview Practice, BFS and BST Patterns](#slide-14-interview-practice-bfs-and-bst-patterns)
+
+* **Section 1:** [SLIDE 15: Tree Path Problems](#slide-15-tree-path-problems)
+
+* **Section 1:** [SLIDE 16: Problem Walkthrough, Path Sum](#slide-16-problem-walkthrough-path-sum)
+
+* **Section 1:** [SLIDE 17: Problem Walkthrough, Lowest Common Ancestor](#slide-17-problem-walkthrough-lowest-common-ancestor)
+
+* **Section 1:** [SLIDE 17B: Lowest Common Ancestor, Tracing Paths Through the Tree](#slide-17b-lowest-common-ancestor-tracing-paths-through-the-tree)
+
+* **Section 1:** [SLIDE 18: DFS vs BFS Decision Framework for Trees](#slide-18-dfs-vs-bfs-decision-framework-for-trees)
+
+* **Section 1:** [SLIDE 19: Common Mistakes and Interview Tips](#slide-19-common-mistakes-and-interview-tips)
+
+* **Section 1:** [SLIDE 20: Section Cheat Sheet](#slide-20-section-cheat-sheet)
+
+[SLIDE 21: Section Summary and Pattern Recognition Signals](#slide-21-section-summary-and-pattern-recognition-signals)
+
 
 ---
 
-## SLIDE 1: Section Intro, Tree Patterns
+## SECTION 1: Section Intro, Tree Patterns
 
 Trees are one of the most heavily tested data structures in coding interviews. A tree is a linked list that branches:
 instead of one <mark>`.next`</mark> pointer, each node has <mark>`.left`</mark> and <mark>`.right`</mark>. This
