@@ -103,7 +103,7 @@ returns upward (return values).
 
 ---
 
-<p align="right"><a href="#top">↑ Back to Top</a></p>
+<a href="#top">↑ Back to Top</a>
 
 ## SECTION 2: Tree Terminology and Mental Model
 
