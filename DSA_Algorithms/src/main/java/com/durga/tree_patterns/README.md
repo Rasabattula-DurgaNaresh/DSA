@@ -130,7 +130,6 @@ To reason about recursion without getting lost, treat every node as the **root o
   height `-1`).
 * **Subtree:** Any node along with all of its descendants.
 
-## SLIDE 2: Tree Terminology and Mental Model
 
 **Key Terms:**
 
