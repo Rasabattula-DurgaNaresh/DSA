@@ -27,9 +27,10 @@
 ## SLIDE 1: Section Intro, Tree Patterns
 
 Trees are one of the most heavily tested data structures in coding interviews. A tree is a linked list that branches:
-instead of one <mark>`.next`</mark> pointer, each node has `.left` and `.right`. This branching structure means that
-iteration alone is not enough. You need recursion (or an explicit stack/queue) to traverse the tree, and you need to
-reason about what information flows down from parent to child and what information returns upward from child to parent.
+instead of one $\gdef\r#1{\color{#d73a49}{\texttt{#1}}}\gdef\b#1{\color{#2563eb}{\texttt{#1}}}\r{.next}$ pointer, each
+node has $\b{.left}$ and $\b{.right}$. This branching structure means that iteration alone is not enough. You need
+recursion (or an explicit stack/queue) to traverse the tree, and you need to reason about what information flows down
+from parent to child and what information returns upward from child to parent.
 
 Most tree problems reduce to a single question: **should I use DFS (go deep first) or BFS (go level by level)?** And for
 DFS: **what do I pass down, and what do I return up?** Once you can answer these two questions for any tree problem, the
