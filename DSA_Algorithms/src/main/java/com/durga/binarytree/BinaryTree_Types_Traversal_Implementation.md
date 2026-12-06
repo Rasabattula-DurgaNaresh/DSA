@@ -1,7 +1,8 @@
 ## Binary Tree: Types, Traversal, and Implementation in Java
 
 * Two of the most important topics in computer science are sorting and searching data sets. A data structure often used
-  for both is the binary tree and its concrete implementations binary search tree and binary heap.
+  for both is the binary tree and its concrete
+  implementations [binary search tree](../binarytree/Binary_Search_Tree_(BST).md) and binary heap.
 
 * What is a binary tree?
 * What types of binary trees exist?
